@@ -5,7 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "node server.js",
-    "build": "rm -rf dist && mkdir -p dist/assets dist/fonts && cp index.html styles.css script.js main.js public/manus-routes.json public/favicon.svg public/reviews-gallery.js dist/ && cp -R public/assets/. dist/assets/ && cp -R public/fonts/. dist/fonts/",
+    "build": "esbuild src/reviews-gallery-entry.tsx --bundle --format=esm --target=es2020 --jsx=automatic --minify --outfile=public/reviews-gallery.js && rm -rf dist && mkdir -p dist/assets dist/fonts && cp index.html styles.css script.js main.js public/manus-routes.json public/favicon.svg public/reviews-gallery.js dist/ && cp -R public/assets/. dist/assets/ && cp -R public/fonts/. dist/fonts/",
     "lint": "node --check server.js && node --check script.js"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.65.2"
   }
 }
